@@ -6,21 +6,38 @@
   var BUTTONS = ['bzxDay1Apply', 'bzxDay2Buy'];
   var TARGET = '.section-tickets';
   var HIDE_OLD_WIDGET = true;
+  var FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
+  var G = '#bzxGrid';
   var CSS =
-    '.bzx-grid{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;padding:56px 16px;background:#e3e6fc}' +
-    '.bzx-card{flex:1 1 0;max-width:560px;min-width:280px;display:flex;flex-direction:column;background:#fff;border-radius:32px;color:#13293d}' +
-    '.bzx-top{border-radius:32px;padding:40px 36px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}' +
-    '.bzx-d1 .bzx-top{background:#c9c7fb}' +
-    '.bzx-d2 .bzx-top{background:#05080a;color:#fff}' +
-    '.bzx-pass{align-self:flex-start;font-size:14px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:6px;background:#e6fc6b;color:#13293d}' +
-    '.bzx-name{margin:0;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.02em}' +
-    '.bzx-d1 .bzx-name span{background:#e6fc6b;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
-    '.bzx-body{flex:1;display:flex;flex-direction:column;padding:32px 40px 40px}' +
-    '.bzx-price{margin:0 0 20px;font-size:56px;font-weight:700;line-height:1;letter-spacing:-.03em}' +
-    '.bzx-body ul{flex:1;margin:0 0 32px;padding-left:20px;font-size:18px;line-height:1.7}' +
-    '.bzx-btn{align-self:flex-start;padding:16px 32px;border:0;border-radius:999px;background:#13293d;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}' +
-    '.bzx-btn:hover{background:#e6fc6b;color:#13293d}' +
+    /* reset theme styles inside the cards */
+    G + ', ' + G + ' *{font-family:' + FONT + ' !important;font-style:normal !important;text-transform:none !important;text-shadow:none !important;box-sizing:border-box}' +
+
+    G + '{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;padding:56px 16px;background:#e3e6fc}' +
+    G + ' .bzx-card{flex:1 1 0;max-width:560px;min-width:280px;display:flex;flex-direction:column;background:#fff;border-radius:32px;color:#13293d}' +
+    G + ' .bzx-top{border-radius:32px;padding:40px 36px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px}' +
+    G + ' .bzx-d1 .bzx-top{background:#c9c7fb}' +
+    G + ' .bzx-d2 .bzx-top{background:#05080a}' +
+
+    G + ' .bzx-pass{font-size:14px !important;font-weight:700 !important;letter-spacing:.04em !important;line-height:1.4 !important;padding:4px 10px;border-radius:6px;background:#e6fc6b;color:#13293d !important}' +
+
+    G + ' .bzx-name{margin:0;font-size:34px !important;font-weight:700 !important;line-height:1.15 !important;letter-spacing:-.02em !important}' +
+    G + ' .bzx-d1 .bzx-name{color:#13293d !important}' +
+    G + ' .bzx-d1 .bzx-name span{background:#e6fc6b;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
+    G + ' .bzx-d2 .bzx-name{color:#fff !important}' +
+
+    G + ' .bzx-body{flex:1;display:flex;flex-direction:column;padding:32px 40px 40px}' +
+    G + ' .bzx-price{margin:0 0 24px;font-size:56px !important;font-weight:700 !important;line-height:1 !important;letter-spacing:-.03em !important;color:#13293d !important}' +
+
+    G + ' .bzx-list{flex:1;margin:0 0 32px !important;padding:0 0 0 22px !important;list-style:disc outside !important}' +
+    G + ' .bzx-list li{margin:0 !important;padding:0 !important;font-size:18px !important;font-weight:400 !important;line-height:1.7 !important;color:#13293d !important;list-style:disc outside !important}' +
+    G + ' .bzx-list li::marker{color:#13293d}' +
+
+    G + ' .bzx-btn{align-self:flex-start;margin:0;padding:16px 32px;border:0;border-radius:999px;background:#13293d;color:#fff !important;font-size:16px !important;font-weight:600 !important;line-height:1.2 !important;cursor:pointer;transition:background .2s,color .2s}' +
+    G + ' .bzx-btn:hover{background:#e6fc6b;color:#13293d !important}' +
+
+    '@media(max-width:700px){' + G + ' .bzx-card{flex-basis:100%}' + G + ' .bzx-name{font-size:28px !important}' + G + ' .bzx-price{font-size:44px !important}' + G + ' .bzx-top{min-height:200px}}' +
+
     '.bzx-modal{position:fixed;inset:0;z-index:999999;display:none;background:rgba(0,0,0,.6)}' +
     '.bzx-modal.open{display:block}' +
     '.bzx-modal iframe{width:100%;height:100%;border:0;display:block;background:transparent}' +
@@ -31,11 +48,11 @@
       '<div class="bzx-card bzx-d1">' +
         '<div class="bzx-top">' +
           '<span class="bzx-pass">PASS 1</span>' +
-          '<h3 class="bzx-name"><span>Day 1: Builder Fest</span></h3>' +
+          '<div class="bzx-name"><span>Day 1: Builder Fest</span></div>' +
         '</div>' +
         '<div class="bzx-body">' +
-          '<p class="bzx-price">Free</p>' +
-          '<ul>' +
+          '<div class="bzx-price">Free</div>' +
+          '<ul class="bzx-list">' +
             '<li>Tech talks</li>' +
             '<li>Startup pitch stage</li>' +
             '<li>Hands-on workshop</li>' +
@@ -50,11 +67,11 @@
       '<div class="bzx-card bzx-d2">' +
         '<div class="bzx-top">' +
           '<span class="bzx-pass">PASS 2</span>' +
-          '<h3 class="bzx-name">Day 2: Technical Leaders\' Summit</h3>' +
+          '<div class="bzx-name">Day 2: Technical Leaders’ Summit</div>' +
         '</div>' +
         '<div class="bzx-body">' +
-          '<p class="bzx-price">$TBC</p>' +
-          '<ul>' +
+          '<div class="bzx-price">$TBC</div>' +
+          '<ul class="bzx-list">' +
             '<li>Live keynote (limited seating)</li>' +
             '<li>Luminary talks</li>' +
             '<li>Panel / fireside chats</li>' +
@@ -72,10 +89,13 @@
   var modal, frame;
 
   function addCss() {
-    if (document.getElementById('bzxCss')) return;
-    var s = document.createElement('style');
-    s.id = 'bzxCss';
+    var s = document.getElementById('bzxCss');
+    if (!s) {
+      s = document.createElement('style');
+      s.id = 'bzxCss';
+    }
     s.textContent = CSS;
+    /* append last so it loads after the theme */
     document.head.appendChild(s);
   }
 
@@ -158,6 +178,7 @@
     addCss();
     ensureCards();
     new MutationObserver(ensureCards).observe(document.body, { childList: true, subtree: true });
+    setTimeout(addCss, 2000);
   }
 
   if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);
